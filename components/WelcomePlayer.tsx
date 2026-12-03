@@ -24,7 +24,9 @@ export default function WelcomePlayer({ describedBy }: { describedBy?: string })
       controls
       preload="none"
       playsInline
-      poster={`${base}-poster.jpg`}
+      // Still at 1:34 (smiling, hands together), Ramey's pick 2026-12-02. A new file name because media
+      // is cached as immutable; Mario is sending a better still, which also goes in under a new name.
+      poster={`${base}-poster-134.jpg`}
       width={1920}
       height={1080}
       className="w-full h-auto aspect-video rounded-2xl bg-navy-900 focus:outline focus:outline-2 focus:outline-offset-4 focus:outline-terracotta"
