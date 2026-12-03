@@ -1,7 +1,7 @@
 import WelcomePlayer from '@/components/WelcomePlayer'
 
 /**
- * Inez's two-minute welcome on /community-health. She asked for it near the top of the page on
+ * Inez's two-minute welcome, on /community-health and (since 2026-12-02) under the home hero. She asked for it near the top of the page on
  * 09-15: "I need my face to be on there... if they don't see it's me they're calling my ex."
  * The player itself (sources, captions, focus ring, preload) lives in WelcomePlayer, shared with
  * the home hero's Watch dialog.

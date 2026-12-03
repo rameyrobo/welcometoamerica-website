@@ -5,6 +5,7 @@ import Image from 'next/image'
 import HeroSection from '@/components/HeroSection'
 import WelcomeVideoDialog from '@/components/WelcomeVideoDialog'
 import WelcomePlayer from '@/components/WelcomePlayer'
+import IntroVideo from '@/components/IntroVideo'
 import { MEDIA_BASE } from '@/lib/media'
 import CTABanner from '@/components/CTABanner'
 import { ArrowRight } from 'lucide-react'
@@ -96,7 +97,7 @@ export default function HomePage() {
         badge="DOJ Recognized Organization · Nonprofit 501(c)(3) · Community Based"
         headline="Help for your whole journey."
         subheadline="Immigration legal services, community health workers, and healthcare enrollment for Southern California — from a nonprofit your community already trusts. Free or low cost, in English and Español."
-        primaryCta={{ label: 'Get Immigration Help', href: '/immigration' }}
+        primaryCta={{ label: 'Get Immigration Help', href: '/immigration#get-started' }}
         secondaryCta={{ label: 'Find a Health Worker', href: '/community-health' }}
         showPhone
         /* Mario's b-roll as a silent loop, plus the full welcome behind a Watch button
@@ -113,6 +114,10 @@ export default function HomePage() {
           </WelcomeVideoDialog>
         }
       />
+
+      {/* Inez 12-01: the welcome video shown big on the home page, not only behind the
+          hero's Watch button. */}
+      <IntroVideo />
 
       {/* ── Statement intro — centered manifesto beat between the
              left-aligned hero and the services grid ────────────────────── */}
