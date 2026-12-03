@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react'
+import { BOOKING_URL } from '@/lib/links'
 
 interface CTABannerProps {
   heading: string
@@ -62,7 +63,7 @@ export default function CTABanner({
               The old label listed "phone, Zoom, or in person"; the Bookings page offers no such choice, so it
               says only what the link does. */}
           <a
-            href="https://bookings.cloud.microsoft/bookwithme/user/4aea79ff973446b28dda305cf054e0fc@welcometoamericaservices.com/meetingtype/Gi8GOFAb8UaCdYhVBMRfKw2?anonymous&ismsaljsauthenabled"
+            href={BOOKING_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="font-body font-semibold text-white/85 underline decoration-white/30 underline-offset-4 hover:decoration-white transition-all"

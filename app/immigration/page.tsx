@@ -3,6 +3,7 @@ import { withSeo } from '@/lib/seo'
 import Link from 'next/link'
 import HeroSection from '@/components/HeroSection'
 import CTABanner from '@/components/CTABanner'
+import ImmigrationSteps from '@/components/ImmigrationSteps'
 import { Check } from 'lucide-react'
 
 export const metadata: Metadata = withSeo('/immigration', {
@@ -65,8 +66,9 @@ export default function ImmigrationPage() {
         badge="DOJ Authorized · Immigration Legal Services"
         headline="Legal help you can trust, for a journey that matters."
         subheadline="Welcome to America is authorized by the Department of Justice to provide legal advice, assistance with immigration forms, and legal representation at the Department of Homeland Security (DHS)."
-        primaryCta={{ label: 'Call 844-982-6374', href: 'tel:8449826374' }}
-        secondaryCta={{ label: 'Text 562-472-5246', href: 'sms:5624725246' }}
+        /* Inez 12-01: people should go through the three steps, not straight to her phone. */
+        primaryCta={{ label: 'How to get help', href: '#get-started' }}
+        secondaryCta={{ label: 'Call 844-982-6374', href: 'tel:8449826374' }}
         showPhone={false}
       />
 
@@ -93,6 +95,9 @@ export default function ImmigrationPage() {
           ))}
         </div>
       </nav>
+
+      {/* ── The three steps (Inez's flyer, 2026-12-01) ─────────────────────── */}
+      <ImmigrationSteps />
 
       {/* ── U.S. Citizenship eligibility ───────────────────────────────────── */}
       <section className="py-16 sm:py-20" aria-labelledby="citizenship-heading">
