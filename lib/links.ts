@@ -8,15 +8,19 @@ export const BOOKING_URL =
   'https://bookings.cloud.microsoft/bookwithme/user/4aea79ff973446b28dda305cf054e0fc@welcometoamericaservices.com/meetingtype/Gi8GOFAb8UaCdYhVBMRfKw2?anonymous&ismsaljsauthenabled'
 
 /**
- * Step 1 of "Immigration help in three steps" (Inez's 12-01 video): a Microsoft Form in their
- * Microsoft 365 that asks name, address, phone, health plan, Medi-Cal yes/no and services needed,
- * with responses in Excel. It holds health-plan data, so it lives in their tenant (under Microsoft's
- * BAA), never on our servers.
+ * Step 1 of "Immigration help in three steps" (Inez's 12-01 video): her Microsoft Form,
+ * "Application for Immigration Services / Aplicacion para Servicios de Inmigracion", in their
+ * Microsoft 365. Read 2026-12-04, it opens without a sign-in and asks 11 questions: how they heard
+ * of us, name, address, email, a minor's parent or guardian, health plan, Medi-Cal number, insurance
+ * member number, power of attorney, the help needed, and phone / video / in-person for the
+ * consultation. It holds health-plan data, so it lives in their tenant (under Microsoft's BAA),
+ * never on our servers.
  *
- * Paste her form's "Collect responses → Anyone can respond" link here (forms.office.com/r/… or
+ * It must be a "Collect responses → Anyone can respond" link (forms.office.com/r/… or
  * forms.cloud.microsoft/…). While it is empty, step 1 says what her printed flyer says: call us.
+ * Set 2026-12-04.
  */
-export const INTAKE_FORM_URL = ''
+export const INTAKE_FORM_URL = 'https://forms.cloud.microsoft/r/43MGth9xRy'
 
 if (
   INTAKE_FORM_URL &&

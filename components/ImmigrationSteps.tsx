@@ -22,7 +22,7 @@ export default function ImmigrationSteps() {
       icon: hasForm ? ClipboardList : Phone,
       title: 'Tell us about yourself',
       body: hasForm
-        ? 'Fill out a short form with your name, address, phone number, health plan, whether you have Medi-Cal, and the help you need. We’ll contact you to set up your consultation.'
+        ? 'Fill out a short form with your name, address, email, health plan and the help you need. We’ll contact you to set up your consultation.'
         : `Call ${OFFICE_PHONE_DISPLAY} with your name, phone number and email. We’ll send you an intake form and an eligibility form.`,
       action: hasForm
         ? { label: 'Fill out the form', href: INTAKE_FORM_URL, external: true }
