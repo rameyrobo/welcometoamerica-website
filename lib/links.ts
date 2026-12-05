@@ -10,8 +10,8 @@ export const BOOKING_URL =
 /**
  * Step 1 of "Immigration help in three steps" (Inez's 12-01 video): her Microsoft Form,
  * "Application for Immigration Services / Aplicacion para Servicios de Inmigracion", in their
- * Microsoft 365. Read 2026-12-04, it opens without a sign-in and asks 11 questions: how they heard
- * of us, name, address, email, a minor's parent or guardian, health plan, Medi-Cal number, insurance
+ * Microsoft 365. Read 2026-12-04, it opens without a sign-in and asks 12 questions: how they heard
+ * of us, name, address, phone number, email, a minor's parent or guardian, health plan, Medi-Cal number, insurance
  * member number, power of attorney, the help needed, and phone / video / in-person for the
  * consultation. It holds health-plan data, so it lives in their tenant (under Microsoft's BAA),
  * never on our servers.

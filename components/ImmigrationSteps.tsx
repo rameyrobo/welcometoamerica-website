@@ -3,7 +3,7 @@ import { BOOKING_URL, INTAKE_FORM_URL, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from
 
 /**
  * "Immigration help in three steps" (Inez's video, 2026-12-01). Same three steps as her printed
- * flyer: 1 tell us about yourself, 2 a virtual legal consultation to see if you qualify ($50, or
+ * flyer: 1 tell us about yourself, 2 a legal consultation by phone or video to see if you qualify ($50, or
  * free with Medi-Cal through IEHP, L.A. Care or Molina), 3 we prepare your forms. She wants people
  * to know up front that they won't meet her in person first.
  *
@@ -22,7 +22,7 @@ export default function ImmigrationSteps() {
       icon: hasForm ? ClipboardList : Phone,
       title: 'Tell us about yourself',
       body: hasForm
-        ? 'Fill out a short form with your name, address, email, health plan and the help you need. We’ll contact you to set up your consultation.'
+        ? 'Fill out a short form with your name, address, phone number, email, health plan and the help you need. We’ll contact you to set up your consultation.'
         : `Call ${OFFICE_PHONE_DISPLAY} with your name, phone number and email. We’ll send you an intake form and an eligibility form.`,
       action: hasForm
         ? { label: 'Fill out the form', href: INTAKE_FORM_URL, external: true }
@@ -30,8 +30,8 @@ export default function ImmigrationSteps() {
     },
     {
       icon: Video,
-      title: 'Virtual legal consultation',
-      body: 'Meet online with a DOJ Accredited Representative, who reviews your case and tells you whether you qualify. The consultation is $50, or free if you have Medi-Cal through IEHP, L.A. Care or Molina.',
+      title: 'Legal consultation by phone or video',
+      body: 'Talk with a DOJ Accredited Representative by phone or video. They review your case and tell you whether you qualify. The consultation is $50, or free if you have Medi-Cal through IEHP, L.A. Care or Molina.',
       action: { label: 'Book your consultation', href: BOOKING_URL, external: true },
     },
     {
