@@ -29,5 +29,13 @@ if (
   throw new Error(`INTAKE_FORM_URL is not a public Microsoft Forms link: "${INTAKE_FORM_URL}"`)
 }
 
+/**
+ * Step 1's second choice (2026-12-17): the same intake as a fillable PDF, English and Spanish, for
+ * people who would rather download it than use the online form. The file lives in the media bucket
+ * (lib/media.ts), never in this repo. A new version of the form goes up under a new key, and this
+ * line changes with it.
+ */
+export const INTAKE_PDF_KEY = 'forms/wta-immigration-consultation-form-2027.pdf'
+
 export const OFFICE_PHONE = '8449826374'
 export const OFFICE_PHONE_DISPLAY = '844-982-6374'

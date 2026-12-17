@@ -1,5 +1,6 @@
-import { ArrowRight, ClipboardList, Phone, Video, FileCheck } from 'lucide-react'
-import { BOOKING_URL, INTAKE_FORM_URL, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from '@/lib/links'
+import { ArrowRight, ClipboardList, Download, Phone, Video, FileCheck } from 'lucide-react'
+import { BOOKING_URL, INTAKE_FORM_URL, INTAKE_PDF_KEY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from '@/lib/links'
+import { MEDIA_BASE } from '@/lib/media'
 
 /**
  * "Immigration help in three steps" (Inez's video, 2026-12-01). Same three steps as her printed
@@ -27,18 +28,24 @@ export default function ImmigrationSteps() {
       action: hasForm
         ? { label: 'Fill out the form', href: INTAKE_FORM_URL, external: true }
         : { label: `Call ${OFFICE_PHONE_DISPLAY}`, href: `tel:${OFFICE_PHONE}`, external: false },
+      download:
+        hasForm && INTAKE_PDF_KEY
+          ? { label: 'Download the form as a PDF', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY}` }
+          : null,
     },
     {
       icon: Video,
       title: 'Legal consultation by phone or video',
       body: 'Talk with a DOJ Accredited Representative by phone or video. They review your case and tell you whether you qualify. The consultation is $50, or free if you have Medi-Cal through IEHP, L.A. Care or Molina.',
       action: { label: 'Book your consultation', href: BOOKING_URL, external: true },
+      download: null,
     },
     {
       icon: FileCheck,
       title: 'We prepare your forms',
       body: 'Once you qualify, our team takes on your immigration services and prepares the forms and documents your case needs.',
       action: null,
+      download: null,
     },
   ]
 
@@ -89,6 +96,18 @@ export default function ImmigrationSteps() {
                   >
                     {step.action.label}
                     <ArrowRight className="size-4" aria-hidden="true" />
+                  </a>
+                )}
+                {step.download && (
+                  <a
+                    href={step.download.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-arrow mt-3 self-start"
+                  >
+                    {step.download.label}
+                    <Download className="size-4" aria-hidden="true" />
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
               </li>
