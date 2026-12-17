@@ -18,7 +18,8 @@ export const BOOKING_URL =
  *
  * It must be a "Collect responses → Anyone can respond" link (forms.office.com/r/… or
  * forms.cloud.microsoft/…). While it is empty, step 1 says what her printed flyer says: call us.
- * Set 2026-12-04.
+ * Set 2026-12-04. Not linked from the site since 2026-12-17 (the PDF below replaced it); kept
+ * here in case it comes back.
  */
 export const INTAKE_FORM_URL = 'https://forms.cloud.microsoft/r/43MGth9xRy'
 
@@ -35,6 +36,9 @@ if (
  * (lib/media.ts), never in this repo. A new version of the form goes up under a new key, and this
  * line changes with it.
  */
+/** Where the finished PDF goes: the address printed on the form's last page. */
+export const INTAKE_EMAIL = 'inez@welcometoamericaservices.com'
+
 export const INTAKE_PDF_KEY = 'forms/wta-immigration-consultation-form-2027.pdf'
 
 export const OFFICE_PHONE = '8449826374'

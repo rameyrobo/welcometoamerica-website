@@ -1,5 +1,5 @@
 import { ArrowRight, ClipboardList, Download, Phone, Video, FileCheck } from 'lucide-react'
-import { BOOKING_URL, INTAKE_FORM_URL, INTAKE_PDF_KEY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from '@/lib/links'
+import { BOOKING_URL, INTAKE_EMAIL, INTAKE_PDF_KEY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from '@/lib/links'
 import { MEDIA_BASE } from '@/lib/media'
 
 /**
@@ -12,26 +12,25 @@ import { MEDIA_BASE } from '@/lib/media'
  * flyer's QR code can point here too. scroll-mt clears the fixed navbar plus this page's sticky
  * sub-nav, so the heading isn't hidden under them.
  *
- * Step 1 switches from "call us" (what the flyer says today) to her intake form as soon as
- * INTAKE_FORM_URL is set in lib/links.ts.
+ * Step 1 is her fillable PDF, downloaded and emailed back (her choice, 2026-12-17: the online form
+ * is no longer offered). With INTAKE_PDF_KEY empty it falls back to "call us".
  */
 export default function ImmigrationSteps() {
-  const hasForm = Boolean(INTAKE_FORM_URL)
+  const hasPdf = Boolean(INTAKE_PDF_KEY)
 
   const steps = [
     {
-      icon: hasForm ? ClipboardList : Phone,
+      icon: hasPdf ? ClipboardList : Phone,
       title: 'Tell us about yourself',
-      body: hasForm
-        ? 'Fill out a short form with your name, address, phone number, email, health plan and the help you need. We’ll contact you to set up your consultation.'
+      body: hasPdf
+        ? `Download the consultation form, fill it out, and email it to ${INTAKE_EMAIL}. We’ll contact you to set up your consultation.`
         : `Call ${OFFICE_PHONE_DISPLAY} with your name, phone number and email. We’ll send you an intake form and an eligibility form.`,
-      action: hasForm
-        ? { label: 'Fill out the form', href: INTAKE_FORM_URL, external: true }
+      action: hasPdf
+        ? null
         : { label: `Call ${OFFICE_PHONE_DISPLAY}`, href: `tel:${OFFICE_PHONE}`, external: false },
-      download:
-        hasForm && INTAKE_PDF_KEY
-          ? { label: 'Download the form as a PDF', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY}` }
-          : null,
+      download: hasPdf
+        ? { label: 'Download the form as a PDF', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY}` }
+        : null,
     },
     {
       icon: Video,
@@ -103,7 +102,7 @@ export default function ImmigrationSteps() {
                     href={step.download.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-arrow mt-3 self-start"
+                    className={`link-arrow ${step.action ? 'mt-3' : 'mt-6'} self-start`}
                   >
                     {step.download.label}
                     <Download className="size-4" aria-hidden="true" />
