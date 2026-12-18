@@ -5,7 +5,6 @@ import Image from 'next/image'
 import HeroSection from '@/components/HeroSection'
 import WelcomeVideoDialog from '@/components/WelcomeVideoDialog'
 import WelcomePlayer from '@/components/WelcomePlayer'
-import IntroVideo from '@/components/IntroVideo'
 import { MEDIA_BASE } from '@/lib/media'
 import CTABanner from '@/components/CTABanner'
 import { ArrowRight } from 'lucide-react'
@@ -115,9 +114,8 @@ export default function HomePage() {
         }
       />
 
-      {/* Inez 12-01: the welcome video shown big on the home page, not only behind the
-          hero's Watch button. */}
-      <IntroVideo />
+      {/* The big welcome video under the hero (added 12-02 at her ask) came off 2026-12-17, also at
+          her ask: the hero's Watch button is the way to it again. /community-health still shows it. */}
 
       {/* ── Statement intro — centered manifesto beat between the
              left-aligned hero and the services grid ────────────────────── */}
