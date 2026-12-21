@@ -22,26 +22,34 @@ export default function ImmigrationSteps() {
     {
       icon: hasPdf ? ClipboardList : Phone,
       title: 'Tell us about yourself',
+      titleEs: 'Cuéntenos sobre usted',
+      bodyEs: hasPdf
+        ? `Descargue el formulario de consulta, llénelo y envíelo por correo electrónico a ${INTAKE_EMAIL}. Nos comunicaremos con usted para programar su consulta.`
+        : `Llame al ${OFFICE_PHONE_DISPLAY} y denos su nombre, número de teléfono y correo electrónico. Le enviaremos un formulario de admisión y un formulario de elegibilidad.`,
       body: hasPdf
         ? `Download the consultation form, fill it out, and email it to ${INTAKE_EMAIL}. We’ll contact you to set up your consultation.`
         : `Call ${OFFICE_PHONE_DISPLAY} with your name, phone number and email. We’ll send you an intake form and an eligibility form.`,
       action: hasPdf
         ? null
-        : { label: `Call ${OFFICE_PHONE_DISPLAY}`, href: `tel:${OFFICE_PHONE}`, external: false },
+        : { label: `Call ${OFFICE_PHONE_DISPLAY}`, labelEs: `Llame al ${OFFICE_PHONE_DISPLAY}`, href: `tel:${OFFICE_PHONE}`, external: false },
       download: hasPdf
-        ? { label: 'Download the form as a PDF', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY}` }
+        ? { label: 'Download the form as a PDF', labelEs: 'Descargue el formulario en PDF', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY}` }
         : null,
     },
     {
       icon: Video,
       title: 'Legal consultation by phone or video',
+      titleEs: 'Consulta legal por teléfono o video',
+      bodyEs: 'Hable por teléfono o video con un Representante Acreditado por el Departamento de Justicia (DOJ). Revisará su caso y le dirá si califica. La consulta cuesta $50, o es gratis si tiene Medi-Cal con IEHP, L.A. Care o Molina.',
       body: 'Talk with a DOJ Accredited Representative by phone or video. They review your case and tell you whether you qualify. The consultation is $50, or free if you have Medi-Cal through IEHP, L.A. Care or Molina.',
-      action: { label: 'Book your consultation', href: BOOKING_URL, external: true },
+      action: { label: 'Book your consultation', labelEs: 'Haga su cita', href: BOOKING_URL, external: true },
       download: null,
     },
     {
       icon: FileCheck,
       title: 'We prepare your forms',
+      titleEs: 'Preparamos sus formas',
+      bodyEs: 'Una vez que se determine su elegibilidad, nuestro equipo le brindará los servicios de inmigración y preparará las formas y documentos necesarios para su caso.',
       body: 'Once you qualify, our team takes on your immigration services and prepares the forms and documents your case needs.',
       action: null,
       download: null,
@@ -66,6 +74,17 @@ export default function ImmigrationSteps() {
             We review every case before we meet with you, so this is where it starts. Services are
             by appointment only.
           </p>
+          {/* Spanish on this section only (Inez, 2026-12-18): same steps, her flyer's wording where
+              it fits. */}
+          <div lang="es" className="mt-6 border-l-2 border-terracotta/40 pl-4">
+            <p className="font-display text-2xl text-navy font-medium mb-2">
+              Ayuda de inmigración en tres pasos.
+            </p>
+            <p className="font-body text-ink/70 leading-relaxed">
+              Revisamos cada caso antes de reunirnos con usted, así que aquí es donde empieza.
+              Servicios solo con cita.
+            </p>
+          </div>
         </div>
 
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -86,15 +105,24 @@ export default function ImmigrationSteps() {
                   <span className="sr-only">Step {i + 1}: </span>
                   {step.title}
                 </h3>
-                <p className="text-ink/75 leading-relaxed flex-1">{step.body}</p>
+                <p className="text-ink/75 leading-relaxed">{step.body}</p>
+                <div lang="es" className="mt-4 pt-4 border-t border-ink/10 flex-1">
+                  <h4 className="font-display text-lg text-navy font-medium mb-2">
+                    <span className="sr-only">Paso {i + 1}: </span>
+                    {step.titleEs}
+                  </h4>
+                  <p className="text-ink/75 leading-relaxed">{step.bodyEs}</p>
+                </div>
                 {step.action && (
                   <a
                     href={step.action.href}
                     {...(step.action.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     className="link-arrow mt-6 self-start"
                   >
-                    {step.action.label}
-                    <ArrowRight className="size-4" aria-hidden="true" />
+                    <span>
+                      {step.action.label} · <span lang="es">{step.action.labelEs}</span>
+                    </span>
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                   </a>
                 )}
                 {step.download && (
@@ -104,8 +132,10 @@ export default function ImmigrationSteps() {
                     rel="noopener noreferrer"
                     className={`link-arrow ${step.action ? 'mt-3' : 'mt-6'} self-start`}
                   >
-                    {step.download.label}
-                    <Download className="size-4" aria-hidden="true" />
+                    <span>
+                      {step.download.label} · <span lang="es">{step.download.labelEs}</span>
+                    </span>
+                    <Download className="size-4 shrink-0" aria-hidden="true" />
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 )}
