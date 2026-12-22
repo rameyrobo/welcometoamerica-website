@@ -31,15 +31,16 @@ if (
 }
 
 /**
- * Step 1's second choice (2026-12-17): the same intake as a fillable PDF, English and Spanish, for
- * people who would rather download it than use the online form. The file lives in the media bucket
- * (lib/media.ts), never in this repo. A new version of the form goes up under a new key, and this
- * line changes with it.
+ * Step 1 is Inez's fillable consultation attestation, one PDF in English and one in Spanish (her
+ * 2026-12-20 versions, replacing the single bilingual form from 12-17). The files live in the media
+ * bucket (lib/media.ts), never in this repo. A new version of a form goes up under a new key, and
+ * its line here changes with it.
  */
 /** Where the finished PDF goes: the address printed on the form's last page. */
 export const INTAKE_EMAIL = 'inez@welcometoamericaservices.com'
 
-export const INTAKE_PDF_KEY = 'forms/wta-immigration-consultation-form-2027.pdf'
+export const INTAKE_PDF_KEY_EN = 'forms/wta-immigration-consultation-attestation-2027-en.pdf'
+export const INTAKE_PDF_KEY_ES = 'forms/wta-immigration-consultation-attestation-2027-es.pdf'
 
 export const OFFICE_PHONE = '8449826374'
 export const OFFICE_PHONE_DISPLAY = '844-982-6374'
