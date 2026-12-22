@@ -1,5 +1,5 @@
 import { ArrowRight, ClipboardList, Download, Phone, Video, FileCheck } from 'lucide-react'
-import { BOOKING_URL, INTAKE_EMAIL, INTAKE_PDF_KEY, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from '@/lib/links'
+import { BOOKING_URL, INTAKE_EMAIL, INTAKE_PDF_KEY_EN, INTAKE_PDF_KEY_ES, OFFICE_PHONE, OFFICE_PHONE_DISPLAY } from '@/lib/links'
 import { MEDIA_BASE } from '@/lib/media'
 
 /**
@@ -13,10 +13,11 @@ import { MEDIA_BASE } from '@/lib/media'
  * sub-nav, so the heading isn't hidden under them.
  *
  * Step 1 is her fillable PDF, downloaded and emailed back (her choice, 2026-12-17: the online form
- * is no longer offered). With INTAKE_PDF_KEY empty it falls back to "call us".
+ * is no longer offered). Since 2026-12-22 there is one PDF per language, each linked in its own
+ * language. With either key empty it falls back to "call us".
  */
 export default function ImmigrationSteps() {
-  const hasPdf = Boolean(INTAKE_PDF_KEY)
+  const hasPdf = Boolean(INTAKE_PDF_KEY_EN && INTAKE_PDF_KEY_ES)
 
   const steps = [
     {
@@ -32,9 +33,12 @@ export default function ImmigrationSteps() {
       action: hasPdf
         ? null
         : { label: `Call ${OFFICE_PHONE_DISPLAY}`, labelEs: `Llame al ${OFFICE_PHONE_DISPLAY}`, href: `tel:${OFFICE_PHONE}`, external: false },
-      download: hasPdf
-        ? { label: 'Download the form as a PDF', labelEs: 'Descargue el formulario en PDF', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY}` }
-        : null,
+      downloads: hasPdf
+        ? [
+            { label: 'Download the form in English (PDF)', lang: 'en', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY_EN}` },
+            { label: 'Descargue el formulario en español (PDF)', lang: 'es', href: `${MEDIA_BASE}/${INTAKE_PDF_KEY_ES}` },
+          ]
+        : [],
     },
     {
       icon: Video,
@@ -43,7 +47,7 @@ export default function ImmigrationSteps() {
       bodyEs: 'Hable por teléfono o video con un Representante Acreditado por el Departamento de Justicia (DOJ). Revisará su caso y le dirá si califica. La consulta cuesta $50, o es gratis si tiene Medi-Cal con IEHP, L.A. Care o Molina.',
       body: 'Talk with a DOJ Accredited Representative by phone or video. They review your case and tell you whether you qualify. The consultation is $50, or free if you have Medi-Cal through IEHP, L.A. Care or Molina.',
       action: { label: 'Book your consultation', labelEs: 'Haga su cita', href: BOOKING_URL, external: true },
-      download: null,
+      downloads: [],
     },
     {
       icon: FileCheck,
@@ -52,7 +56,7 @@ export default function ImmigrationSteps() {
       bodyEs: 'Una vez que se determine su elegibilidad, nuestro equipo le brindará los servicios de inmigración y preparará las formas y documentos necesarios para su caso.',
       body: 'Once you qualify, our team takes on your immigration services and prepares the forms and documents your case needs.',
       action: null,
-      download: null,
+      downloads: [],
     },
   ]
 
@@ -125,20 +129,21 @@ export default function ImmigrationSteps() {
                     <ArrowRight className="size-4 shrink-0" aria-hidden="true" />
                   </a>
                 )}
-                {step.download && (
+                {step.downloads.map((d, j) => (
                   <a
-                    href={step.download.href}
+                    key={d.href}
+                    href={d.href}
+                    hrefLang={d.lang}
+                    lang={d.lang}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`link-arrow ${step.action ? 'mt-3' : 'mt-6'} self-start`}
+                    className={`link-arrow ${step.action || j > 0 ? 'mt-3' : 'mt-6'} self-start`}
                   >
-                    <span>
-                      {step.download.label} · <span lang="es">{step.download.labelEs}</span>
-                    </span>
+                    <span>{d.label}</span>
                     <Download className="size-4 shrink-0" aria-hidden="true" />
-                    <span className="sr-only"> (opens in a new tab)</span>
+                    <span className="sr-only">{d.lang === 'es' ? ' (se abre en una pestaña nueva)' : ' (opens in a new tab)'}</span>
                   </a>
-                )}
+                ))}
               </li>
             )
           })}
